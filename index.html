@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrendMart Prototype</title>
+  <meta name="description" content="TrendMart e-commerce MVP prototype" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">TrendMart</div>
+    <nav>
+      <a href="#shop">Shop</a>
+      <a href="#checkout">Checkout</a>
+      <a href="#admin">Admin</a>
+    </nav>
+    <button id="cartButton" class="cart-button" aria-label="Open cart">Cart (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Mobile-first shopping prototype</p>
+        <h1>Discover apparel, electronics, and home essentials fast.</h1>
+        <p class="subtext">Built from the PRD: faceted discovery, persistent cart, trusted checkout, and admin visibility.</p>
+      </div>
+      <ul class="trust">
+        <li>✓ Secure checkout</li>
+        <li>✓ 2-day shipping estimate</li>
+        <li>✓ Easy returns</li>
+      </ul>
+    </section>
+
+    <section id="shop" class="panel">
+      <h2>1) Catalog & Discovery</h2>
+      <div class="filters">
+        <label>
+          Search
+          <input id="searchInput" type="search" placeholder="Search products" />
+        </label>
+        <label>
+          Category
+          <select id="categoryFilter">
+            <option value="all">All</option>
+            <option value="Apparel">Apparel</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Home Goods">Home Goods</option>
+          </select>
+        </label>
+        <label>
+          Max Price
+          <input id="priceFilter" type="range" min="20" max="400" value="400" />
+          <span id="priceLabel">$400</span>
+        </label>
+        <label>
+          Sort By
+          <select id="sortFilter">
+            <option value="popularity">Popularity</option>
+            <option value="priceAsc">Price: Low → High</option>
+            <option value="priceDesc">Price: High → Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </label>
+      </div>
+      <div class="stock-banner">Real-time stock visibility: <strong id="stockSummary"></strong></div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section id="checkout" class="panel split">
+      <div>
+        <h2>2) Checkout Experience</h2>
+        <ol>
+          <li>Guest or registered checkout</li>
+          <li>Auto-filled address + shipping estimates</li>
+          <li>Stripe / PayPal / Apple Pay mock selection</li>
+          <li>Order confirmation + trust badges</li>
+        </ol>
+        <form id="checkoutForm" class="checkout-form">
+          <label>Email <input type="email" required placeholder="alex@email.com" /></label>
+          <label>Address <input type="text" required placeholder="123 Main St" /></label>
+          <label>Shipping Method
+            <select>
+              <option>Standard (2-5 days) - $6.99</option>
+              <option>Express (1-2 days) - $14.99</option>
+            </select>
+          </label>
+          <fieldset>
+            <legend>Payment</legend>
+            <label><input type="radio" name="pay" checked /> Stripe</label>
+            <label><input type="radio" name="pay" /> PayPal</label>
+            <label><input type="radio" name="pay" /> Apple Pay</label>
+          </fieldset>
+          <button type="submit">Place Prototype Order</button>
+          <p id="checkoutMessage" role="status"></p>
+        </form>
+      </div>
+      <aside class="summary-card">
+        <h3>Order Summary</h3>
+        <p>Subtotal: <span id="subtotal">$0.00</span></p>
+        <p>Estimated Tax: <span id="tax">$0.00</span></p>
+        <p>Shipping: <span>$6.99</span></p>
+        <p class="total">Estimated Total: <span id="total">$6.99</span></p>
+        <div class="badges">PCI-ready • SSL • GDPR consent</div>
+      </aside>
+    </section>
+
+    <section id="admin" class="panel">
+      <h2>3) Admin Dashboard Snapshot</h2>
+      <div class="kpis">
+        <article><h3>Conversion</h3><p>3.1%</p><small>Target: 2-5%</small></article>
+        <article><h3>Avg Order Value</h3><p>$72.40</p><small>Target: $50-$100</small></article>
+        <article><h3>Cart Abandonment</h3><p>54%</p><small>Target: &lt;60%</small></article>
+        <article><h3>Uptime</h3><p>99.93%</p><small>Target: 99.9%</small></article>
+      </div>
+      <table>
+        <thead>
+          <tr><th>SKU</th><th>Product</th><th>Stock</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>TM-101</td><td>AirFlex Sneakers</td><td>42</td><td><span class="ok">Healthy</span></td></tr>
+          <tr><td>TM-221</td><td>NoiseCancel Headphones</td><td>9</td><td><span class="warn">Low Stock</span></td></tr>
+          <tr><td>TM-510</td><td>Smart Lamp Set</td><td>0</td><td><span class="danger">Out of Stock</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button id="closeCart" aria-label="Close cart">✕</button>
+    </div>
+    <ul id="cartItems"></ul>
+    <p class="cart-total">Subtotal: <strong id="drawerSubtotal">$0.00</strong></p>
+    <button id="clearCart" class="secondary">Clear Cart</button>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
